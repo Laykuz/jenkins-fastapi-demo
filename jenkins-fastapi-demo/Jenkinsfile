@@ -122,7 +122,7 @@ SOURCE_COMMIT="$(git rev-parse HEAD)"
 export PACKAGE_NAME SOURCE_COMMIT
 
 echo "Create Application ZIP Package"
-git archive --format=zip --output="dist/${PACKAGE_NAME}" "HEAD:${PROJECT_DIR}"
+git -C .. archive --format=zip --output="${PROJECT_DIR}/dist/${PACKAGE_NAME}" "HEAD:${PROJECT_DIR}"
 
 echo "Validate ZIP Package"
 unzip -t "dist/${PACKAGE_NAME}"
@@ -147,10 +147,10 @@ build_info = {
 }
 
 output_file = Path("dist/build-info.json")
-output_file.write_text(
-    json.dumps(build_info, ensure_ascii=False, indent=4) + "\\n",
-    encoding="utf-8",
-)
+with output_file.open("w", encoding="utf-8") as file:
+    json.dump(build_info, file, ensure_ascii=False, indent=4)
+    print(file=file)
+
 print(output_file.read_text(encoding="utf-8"))
 PY
 
